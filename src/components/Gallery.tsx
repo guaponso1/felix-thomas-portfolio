@@ -199,7 +199,8 @@ export default function Gallery() {
             <figcaption className="mt-4 flex justify-between font-mono text-[9px] tracking-wide2 text-ash">
               <span>{s.caption}</span>
               <span className="text-ink/70">
-                {String(i + 1).padStart(2, "0")} / 08
+                {s.via} — {String(i + 1).padStart(2, "0")} /{" "}
+                {String(SPREADS.length).padStart(2, "0")}
               </span>
             </figcaption>
           </figure>

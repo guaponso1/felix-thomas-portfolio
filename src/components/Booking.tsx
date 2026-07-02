@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
-import { MODEL } from "../data/model";
+import { AGENCIES, MODEL } from "../data/model";
 import { motionEnabled } from "../lib/motion";
 
 /**
@@ -87,37 +87,38 @@ export default function Booking() {
       />
 
       <p className="relative font-mono text-[10px] tracking-editorial text-ash mb-10">
-        REPRESENTATION — {MODEL.agency}
+        REPRESENTATION — TWO AGENCIES, EQUAL BILLING
       </p>
 
       <Magnetic>
-        <a
-          href={`mailto:${MODEL.bookingEmail}?subject=Booking%20—%20Felix%20Thomas`}
-          data-cursor="BOOK"
-          className="font-display text-5xl md:text-8xl leading-none text-ink hover:text-ash transition-colors duration-500"
-        >
+        <h2 className="font-display text-5xl md:text-8xl leading-none text-ink select-none">
           Book Felix
-        </a>
+        </h2>
       </Magnetic>
 
-      <Magnetic>
-        <a
-          href={MODEL.agencyUrl}
-          target="_blank"
-          rel="noreferrer"
-          data-cursor="VISIT"
-          className="font-mono text-xs tracking-editorial text-ash hover:text-ink transition-colors duration-500"
-        >
-          KULT LONDON ↗
-        </a>
-      </Magnetic>
+      {/* booking channels — both agencies, identical treatment */}
+      <div className="flex flex-col md:flex-row items-center md:gap-4">
+        {AGENCIES.map((a) => (
+          <Magnetic key={a.name}>
+            <a
+              href={a.url}
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="BOOK"
+              className="font-mono text-xs tracking-editorial text-ash hover:text-ink transition-colors duration-500"
+            >
+              {a.name} — {a.division} ↗
+            </a>
+          </Magnetic>
+        ))}
+      </div>
 
       <footer className="absolute bottom-0 inset-x-0 flex items-center justify-between px-6 md:px-12 py-8">
         <p className="font-mono text-[9px] tracking-wide2 text-ash/70">
           © 2026 {MODEL.name}
         </p>
         <p className="font-mono text-[9px] tracking-wide2 text-ash/70">
-          IMAGERY — KULT LONDON PORTFOLIO
+          IMAGERY — KULT LONDON · GUYS MGMT
         </p>
       </footer>
     </section>

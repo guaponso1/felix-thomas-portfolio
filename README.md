@@ -1,6 +1,7 @@
 # FELIX THOMAS — Portfolio
 
-Luxury, art-direction driven portfolio site for fashion model **Felix Thomas** (Kult London).
+Luxury, art-direction driven portfolio site for fashion model **Felix Thomas**,
+represented equally by **Kult London** (men) and **GUYS MGMT** (dudes).
 Gallery-daylight aesthetic — warm paper, pale sage and putty pulled from the
 portfolio's studio backdrops, real agency imagery in comp-card white mats,
 abstract drifting color fields, kinetic scroll.
@@ -36,9 +37,11 @@ npm run build    # type-check + production build
 ## Imagery
 
 All content lives in one file: `src/data/model.ts`.
-Images are the real Kult London portfolio, extracted from the agency comp
-book into `/public/portfolio`. To swap selects, edit `GATE_IMAGE`,
-`SPREADS[].src` and `POLAROIDS[].src`.
+Images are the real agency books — Kult London (`pgNN_*.jpg`) and GUYS MGMT
+(`guysNN_*.jpg`) — extracted from the comp PDFs into `/public/portfolio`.
+Both books are interleaved 1:1 in the gallery; every caption carries its
+source tag. To swap selects, edit `GATE_IMAGE`, `SPREADS[]` and
+`POLAROIDS[]` in `src/data/model.ts`.
 
 ## Testing motion
 

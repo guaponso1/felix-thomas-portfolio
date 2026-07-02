@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MODEL, POLAROIDS } from "../data/model";
+import { AGENCIES, MODEL, POLAROIDS } from "../data/model";
 
 /**
  * Phase 3 — THE REALNESS MATRIX (gallery daylight).
@@ -56,7 +56,7 @@ export default function Digitals() {
         </div>
 
         <p className="font-mono text-[10px] tracking-editorial text-ash mt-16">
-          {MODEL.agency} — {MODEL.name}
+          {AGENCIES.map((a) => a.name).join(" · ")} — {MODEL.name}
         </p>
       </div>
 
@@ -74,15 +74,16 @@ export default function Digitals() {
               <img
                 className="block w-full aspect-[3/4] object-cover"
                 src={p.src}
-                width={961}
-                height={1281}
+                width={p.w}
+                height={p.h}
                 alt={`Felix Thomas — ${p.caption.toLowerCase()}`}
                 loading="lazy"
                 decoding="async"
               />
             </div>
-            <figcaption className="mt-3 font-mono text-[9px] tracking-wide2 text-ash group-hover:text-ink transition-colors duration-500">
-              {p.caption}
+            <figcaption className="mt-3 flex justify-between font-mono text-[9px] tracking-wide2 text-ash group-hover:text-ink transition-colors duration-500">
+              <span>{p.caption}</span>
+              <span>{p.via}</span>
             </figcaption>
           </figure>
         ))}

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { GATE_IMAGE, MODEL } from "../data/model";
+import { AGENCIES, GATE_IMAGE } from "../data/model";
 import { motionEnabled } from "../lib/motion";
 
 /**
@@ -100,10 +100,10 @@ export default function Gate() {
         aria-hidden="true"
       />
 
-      {/* agency eyebrow */}
+      {/* agency eyebrow — both agencies, equal billing */}
       <header className="gate-meta absolute top-0 inset-x-0 z-20 flex items-center justify-between px-6 md:px-12 py-8">
         <p className="font-mono text-[10px] tracking-editorial text-ash">
-          {MODEL.agency}
+          {AGENCIES.map((a) => a.name).join(" · ")}
         </p>
         <p className="font-mono text-[10px] tracking-editorial text-ash">
           PORTFOLIO — 2026
@@ -137,7 +137,7 @@ export default function Gate() {
       {/* scroll hint */}
       <footer className="gate-meta absolute bottom-0 inset-x-0 z-20 flex items-center justify-between px-6 md:px-12 py-8">
         <p className="font-mono text-[10px] tracking-editorial text-ash">
-          MEN&apos;S DIVISION
+          {AGENCIES.map((a) => `${a.division} — ${a.name}`).join(" · ")}
         </p>
         <p className="font-mono text-[10px] tracking-editorial text-ink/50 animate-pulse">
           SCROLL
