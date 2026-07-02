@@ -1,6 +1,7 @@
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { MODEL } from "../data/model";
+import { motionEnabled } from "../lib/motion";
 
 /**
  * Magnetic — wraps a link in an invisible 50px gravity field.
@@ -46,16 +47,46 @@ function Magnetic({ children }: { children: ReactNode }) {
 }
 
 /**
- * Phase 4 — MAGNETIC INTERFACE.
- * Every image stripped away. Black field, two magnetic text links.
+ * Phase 4 — MAGNETIC INTERFACE (gallery daylight).
+ * Every photograph stripped away. Paper field, one slow sage drift,
+ * two magnetic ink links.
  */
 export default function Booking() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    if (!motionEnabled()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.to(".drift-c", {
+        x: -90,
+        y: 50,
+        rotation: 12,
+        duration: 18,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+      });
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
-      className="relative h-screen bg-ink flex flex-col items-center justify-center"
+      ref={sectionRef}
+      className="relative h-screen overflow-hidden bg-paper flex flex-col items-center justify-center"
       aria-label="Booking and contact"
     >
-      <p className="font-mono text-[10px] tracking-editorial text-ash mb-10">
+      {/* single ambient shape — quiet, off-center */}
+      <div
+        className="drift-shape drift-c bg-sage/50 w-[42vw] h-[42vw] top-[20vh] -right-[10vw]"
+        aria-hidden="true"
+      />
+
+      <p className="relative font-mono text-[10px] tracking-editorial text-ash mb-10">
         REPRESENTATION — {MODEL.agency}
       </p>
 
@@ -63,7 +94,7 @@ export default function Booking() {
         <a
           href={`mailto:${MODEL.bookingEmail}?subject=Booking%20—%20Felix%20Thomas`}
           data-cursor="BOOK"
-          className="font-display text-5xl md:text-8xl leading-none text-bone hover:text-ash transition-colors duration-500"
+          className="font-display text-5xl md:text-8xl leading-none text-ink hover:text-ash transition-colors duration-500"
         >
           Book Felix
         </a>
@@ -75,18 +106,18 @@ export default function Booking() {
           target="_blank"
           rel="noreferrer"
           data-cursor="VISIT"
-          className="font-mono text-xs tracking-editorial text-ash hover:text-bone transition-colors duration-500"
+          className="font-mono text-xs tracking-editorial text-ash hover:text-ink transition-colors duration-500"
         >
           KULT LONDON ↗
         </a>
       </Magnetic>
 
       <footer className="absolute bottom-0 inset-x-0 flex items-center justify-between px-6 md:px-12 py-8">
-        <p className="font-mono text-[9px] tracking-wide2 text-ash/60">
+        <p className="font-mono text-[9px] tracking-wide2 text-ash/70">
           © 2026 {MODEL.name}
         </p>
-        <p className="font-mono text-[9px] tracking-wide2 text-ash/60">
-          ALL IMAGERY PLACEHOLDER
+        <p className="font-mono text-[9px] tracking-wide2 text-ash/70">
+          IMAGERY — KULT LONDON PORTFOLIO
         </p>
       </footer>
     </section>

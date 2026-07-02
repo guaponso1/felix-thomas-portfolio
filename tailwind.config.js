@@ -1,17 +1,25 @@
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+// Anchor content globs to this file, not the process cwd — keeps the
+// build working when Vite is launched from another directory.
+const root = dirname(fileURLToPath(import.meta.url));
+
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./index.html", "./src/**/*.{ts,tsx}"],
+  content: [join(root, "index.html"), join(root, "src/**/*.{ts,tsx}")],
   theme: {
     extend: {
       colors: {
-        // Monochromatic system — no chroma anywhere.
-        ink: "#050505", // pitch black — The Gate, Booking
-        char: "#111110", // deep charcoal — Digitals resting state
-        slate: {
-          raw: "#26262a", // raw slate — borders, dividers
-        },
-        bone: "#f2f1ed", // clean white — type, frames
-        ash: "#77767b", // mid gray — captions, metadata
+        // Gallery-daylight system — tones sampled from the Kult portfolio:
+        // pale studio backdrops, white comp-card mats, warm putty interiors.
+        paper: "#ECEBE6", // gallery wall — global canvas
+        mat: "#F7F6F2", // comp-card white — image mats, panels
+        ink: "#191917", // near-black — type, strokes
+        ash: "#85847C", // warm gray — captions, metadata
+        sage: "#B4BCAC", // pale celadon — studio backdrop, abstract shapes
+        putty: "#D9D2C4", // warm greige — secondary shapes, panels
+        line: "#D8D7D0", // hairlines, dividers
       },
       fontFamily: {
         display: ['"Italiana"', "serif"], // razor-thin elegant serif

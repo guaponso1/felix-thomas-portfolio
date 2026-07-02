@@ -3,20 +3,15 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------ */
-/*  Global canvas — zero-noise monochrome                              */
+/*  Global canvas — gallery daylight, quiet and warm                   */
 /* ------------------------------------------------------------------ */
 
-:root {
-  /* Digitals section shifts this var between charcoal and pitch black */
-  --bg-digitals: #111110;
-}
-
 html {
-  background: #050505;
+  background: #ecebe6;
 }
 
 body {
-  @apply bg-ink text-bone font-body font-light antialiased;
+  @apply bg-paper text-ink font-body font-light antialiased;
   overflow-x: hidden;
 }
 
@@ -30,8 +25,8 @@ body {
 }
 
 ::selection {
-  background: #f2f1ed;
-  color: #050505;
+  background: #191917;
+  color: #ecebe6;
 }
 
 /* Hairline scrollbar — keep the chrome silent */
@@ -39,28 +34,28 @@ body {
   width: 3px;
 }
 ::-webkit-scrollbar-track {
-  background: #050505;
+  background: #ecebe6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #26262a;
+  background: #c9c8c0;
 }
 
 /* ------------------------------------------------------------------ */
 /*  The Gate — text-mask image reveal                                  */
-/*  Layer 1: hairline outlined serif (always visible)                  */
-/*  Layer 2: image clipped INTO the letterforms, windowed by a         */
-/*           radial mask that follows the cursor (--mx / --my in px)   */
+/*  Layer 1: hairline outlined serif in ink (always visible)           */
+/*  Layer 2: portfolio photograph clipped INTO the letterforms,        */
+/*           windowed by a radial mask following the cursor            */
 /* ------------------------------------------------------------------ */
 
 .gate-outline {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(242, 241, 237, 0.55);
+  -webkit-text-stroke: 1px rgba(25, 25, 23, 0.55);
 }
 
 .gate-fill {
   color: transparent;
   background-size: cover;
-  background-position: center 20%;
+  background-position: center 18%;
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -81,6 +76,16 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
+/*  Abstract layer — soft organic fields drifting behind the content   */
+/* ------------------------------------------------------------------ */
+
+.drift-shape {
+  @apply absolute rounded-full pointer-events-none;
+  filter: blur(70px);
+  will-change: transform;
+}
+
+/* ------------------------------------------------------------------ */
 /*  Custom cursor ring                                                  */
 /* ------------------------------------------------------------------ */
 
@@ -89,7 +94,7 @@ body {
   width: 36px;
   height: 36px;
   margin: -18px 0 0 -18px;
-  border: 1px solid rgba(242, 241, 237, 0.35);
+  border: 1px solid rgba(25, 25, 23, 0.35);
   border-radius: 9999px;
   display: flex;
   align-items: center;
@@ -106,8 +111,8 @@ body {
   width: 72px;
   height: 72px;
   margin: -36px 0 0 -36px;
-  border-color: rgba(242, 241, 237, 0.9);
-  background: rgba(5, 5, 5, 0.35);
+  border-color: rgba(25, 25, 23, 0.85);
+  background: rgba(247, 246, 242, 0.55);
 }
 
 @media (pointer: coarse) {
@@ -117,7 +122,7 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Reduced motion — the zine still reads without the kinetics          */
+/*  Reduced motion — the gallery still reads without the kinetics       */
 /* ------------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
@@ -133,6 +138,6 @@ body {
 /* Visible keyboard focus without decorating the mouse experience */
 a:focus-visible,
 button:focus-visible {
-  outline: 1px solid #f2f1ed;
+  outline: 1px solid #191917;
   outline-offset: 6px;
 }

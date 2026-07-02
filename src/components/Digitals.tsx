@@ -2,15 +2,15 @@ import { useState } from "react";
 import { MODEL, POLAROIDS } from "../data/model";
 
 /**
- * Phase 3 — THE REALNESS MATRIX.
+ * Phase 3 — THE REALNESS MATRIX (gallery daylight).
  *
  * Stark two-pane layout:
- *   LEFT  (sticky)     — architectural monospace spec sheet
- *   RIGHT (scrollable) — raw, unretouched polaroid stream
+ *   LEFT  (sticky)     — architectural monospace spec sheet on putty
+ *   RIGHT (scrollable) — portrait selects in comp-card mats
  *
- * Interaction: hovering a polaroid scales its frame slightly and shifts
- * the whole section from deep charcoal to pitch black, pushing every
- * other element back and letting natural skin tones carry the frame.
+ * Interaction: hovering a portrait scales its mat slightly and washes
+ * the whole section from paper toward the pale sage of the studio
+ * backdrops — the room changes light around the picture.
  */
 export default function Digitals() {
   const [focused, setFocused] = useState(false);
@@ -18,17 +18,17 @@ export default function Digitals() {
   return (
     <section
       className="relative grid md:grid-cols-2 transition-colors duration-700 ease-out"
-      style={{ backgroundColor: focused ? "#050505" : "#111110" }}
-      aria-label="Digitals and measurements"
+      style={{ backgroundColor: focused ? "#C9D0C1" : "#ECEBE6" }}
+      aria-label="Portraits and measurements"
     >
       {/* ---------------- LEFT — sticky spec sheet ---------------- */}
-      <div className="md:sticky md:top-0 md:h-screen flex flex-col justify-between px-6 md:px-12 py-16 md:py-20 border-r border-slate-raw/40">
+      <div className="md:sticky md:top-0 md:h-screen flex flex-col justify-between px-6 md:px-12 py-16 md:py-20 border-r border-line bg-putty/30">
         <div>
           <p className="font-mono text-[10px] tracking-editorial text-ash mb-10">
-            THE REALNESS MATRIX — RAW / UNRETOUCHED
+            THE REALNESS MATRIX — PORTRAIT SELECTS
           </p>
-          <h2 className="font-display text-5xl md:text-6xl leading-none mb-16">
-            Digitals
+          <h2 className="font-display text-5xl md:text-6xl leading-none mb-16 text-ink">
+            Portraits
           </h2>
 
           {/* measurements — hairline table, mono, no ornament */}
@@ -36,22 +36,22 @@ export default function Digitals() {
             {MODEL.stats.map((s) => (
               <div
                 key={s.label}
-                className="flex justify-between border-t border-slate-raw/60 py-4"
+                className="flex justify-between border-t border-line py-4"
               >
                 <dt className="tracking-wide2 text-ash">{s.label}</dt>
-                <dd className="text-bone">{s.value}</dd>
+                <dd className="text-ink">{s.value}</dd>
               </div>
             ))}
             {MODEL.attributes.map((a) => (
               <div
                 key={a.label}
-                className="flex justify-between border-t border-slate-raw/60 py-4"
+                className="flex justify-between border-t border-line py-4"
               >
                 <dt className="tracking-wide2 text-ash">{a.label}</dt>
-                <dd className="text-bone">{a.value}</dd>
+                <dd className="text-ink">{a.value}</dd>
               </div>
             ))}
-            <div className="border-t border-slate-raw/60" />
+            <div className="border-t border-line" />
           </dl>
         </div>
 
@@ -60,7 +60,7 @@ export default function Digitals() {
         </p>
       </div>
 
-      {/* --------------- RIGHT — polaroid stream ------------------ */}
+      {/* --------------- RIGHT — portrait stream ------------------ */}
       <div className="flex flex-col gap-24 px-6 md:px-16 py-24">
         {POLAROIDS.map((p) => (
           <figure
@@ -70,18 +70,18 @@ export default function Digitals() {
             onMouseEnter={() => setFocused(true)}
             onMouseLeave={() => setFocused(false)}
           >
-            <div className="border border-bone/15 p-2 md:p-3 bg-ink/40">
+            <div className="bg-mat border border-line p-2 md:p-3">
               <img
                 className="block w-full aspect-[3/4] object-cover"
                 src={p.src}
-                width={720}
-                height={960}
+                width={961}
+                height={1281}
                 alt={`Felix Thomas — ${p.caption.toLowerCase()}`}
                 loading="lazy"
                 decoding="async"
               />
             </div>
-            <figcaption className="mt-3 font-mono text-[9px] tracking-wide2 text-ash group-hover:text-bone transition-colors duration-500">
+            <figcaption className="mt-3 font-mono text-[9px] tracking-wide2 text-ash group-hover:text-ink transition-colors duration-500">
               {p.caption}
             </figcaption>
           </figure>

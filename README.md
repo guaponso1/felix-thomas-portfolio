@@ -1,12 +1,14 @@
 # FELIX THOMAS — Portfolio
 
 Luxury, art-direction driven portfolio site for fashion model **Felix Thomas** (Kult London).
-Monochrome, kinetic, built to read like a moving print zine.
+Gallery-daylight aesthetic — warm paper, pale sage and putty pulled from the
+portfolio's studio backdrops, real agency imagery in comp-card white mats,
+abstract drifting color fields, kinetic scroll.
 
 ## Stack
 
 - **Vite + React 18 + TypeScript** — Lovable-compatible foundation
-- **Tailwind CSS** — monochrome token system (`ink / char / slate-raw / bone / ash`)
+- **Tailwind CSS** — daylight token system (`paper / mat / ink / ash / sage / putty / line`)
 - **GSAP + ScrollTrigger** — pinned horizontal gallery, parallax, velocity warp
 - **Lenis** — global smooth scrolling, wired into GSAP's ticker (single rAF loop)
 - **Type system** — Italiana (display serif) · Inter (utility) · IBM Plex Mono (specs)
@@ -31,12 +33,18 @@ npm run dev      # http://localhost:8080
 npm run build    # type-check + production build
 ```
 
-## Swapping in real imagery
+## Imagery
 
 All content lives in one file: `src/data/model.ts`.
-Placeholders are grayscale `picsum.photos` seeds — replace `GATE_IMAGE`,
-`SPREADS[].src` and `POLAROIDS[].src` with real assets (WebP/AVIF, sized close
-to the declared `width`/`height` attributes to avoid layout shift).
+Images are the real Kult London portfolio, extracted from the agency comp
+book into `/public/portfolio`. To swap selects, edit `GATE_IMAGE`,
+`SPREADS[].src` and `POLAROIDS[].src`.
+
+## Testing motion
+
+The site fully honors `prefers-reduced-motion: reduce` (no Lenis, no pin,
+no drift). On a machine with OS animations disabled, append `?motion=1`
+to force-enable the kinetics for review.
 
 ## Quality notes
 

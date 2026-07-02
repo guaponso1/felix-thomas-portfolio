@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 
+import { motionEnabled } from "./lib/motion";
 import Cursor from "./components/Cursor";
 import Gate from "./components/Gate";
 import Gallery from "./components/Gallery";
@@ -10,6 +11,11 @@ import Digitals from "./components/Digitals";
 import Booking from "./components/Booking";
 
 gsap.registerPlugin(ScrollTrigger);
+
+// Dev-only: expose for debugging animation state in the console.
+if (import.meta.env.DEV) {
+  Object.assign(window as never, { gsap, ScrollTrigger });
+}
 
 /**
  * App shell.
@@ -19,10 +25,7 @@ gsap.registerPlugin(ScrollTrigger);
  */
 export default function App() {
   useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (prefersReduced) return; // native scroll, no kinetics
+    if (!motionEnabled()) return; // native scroll, no kinetics
 
     /* -------------------- smooth scroll engine -------------------- */
     const lenis = new Lenis({

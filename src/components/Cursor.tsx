@@ -62,7 +62,7 @@ export default function Cursor() {
     <div ref={ringRef} className="cursor-ring" aria-hidden="true">
       <span
         ref={labelRef}
-        className="font-mono text-[9px] tracking-wide2 text-bone select-none"
+        className="font-mono text-[9px] tracking-wide2 text-ink select-none"
       />
     </div>
   );
