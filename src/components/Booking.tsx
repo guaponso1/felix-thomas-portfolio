@@ -1,0 +1,94 @@
+import { useRef, type ReactNode } from "react";
+import gsap from "gsap";
+import { MODEL } from "../data/model";
+
+/**
+ * Magnetic — wraps a link in an invisible 50px gravity field.
+ * Inside the field the element is pulled toward the cursor with damped
+ * easing; on exit it snaps home on an elastic curve.
+ */
+function Magnetic({ children }: { children: ReactNode }) {
+  const innerRef = useRef<HTMLDivElement>(null);
+
+  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const inner = innerRef.current;
+    if (!inner) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const dx = e.clientX - (rect.left + rect.width / 2);
+    const dy = e.clientY - (rect.top + rect.height / 2);
+    gsap.to(inner, {
+      x: dx * 0.35,
+      y: dy * 0.35,
+      duration: 0.6,
+      ease: "power3.out",
+    });
+  };
+
+  const onLeave = () => {
+    const inner = innerRef.current;
+    if (!inner) return;
+    gsap.to(inner, {
+      x: 0,
+      y: 0,
+      duration: 0.9,
+      ease: "elastic.out(1, 0.4)",
+    });
+  };
+
+  return (
+    // p-[50px] = the 50px activation radius around the link
+    <div className="p-[50px]" onMouseMove={onMove} onMouseLeave={onLeave}>
+      <div ref={innerRef} className="will-change-transform">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Phase 4 — MAGNETIC INTERFACE.
+ * Every image stripped away. Black field, two magnetic text links.
+ */
+export default function Booking() {
+  return (
+    <section
+      className="relative h-screen bg-ink flex flex-col items-center justify-center"
+      aria-label="Booking and contact"
+    >
+      <p className="font-mono text-[10px] tracking-editorial text-ash mb-10">
+        REPRESENTATION — {MODEL.agency}
+      </p>
+
+      <Magnetic>
+        <a
+          href={`mailto:${MODEL.bookingEmail}?subject=Booking%20—%20Felix%20Thomas`}
+          data-cursor="BOOK"
+          className="font-display text-5xl md:text-8xl leading-none text-bone hover:text-ash transition-colors duration-500"
+        >
+          Book Felix
+        </a>
+      </Magnetic>
+
+      <Magnetic>
+        <a
+          href={MODEL.agencyUrl}
+          target="_blank"
+          rel="noreferrer"
+          data-cursor="VISIT"
+          className="font-mono text-xs tracking-editorial text-ash hover:text-bone transition-colors duration-500"
+        >
+          KULT LONDON ↗
+        </a>
+      </Magnetic>
+
+      <footer className="absolute bottom-0 inset-x-0 flex items-center justify-between px-6 md:px-12 py-8">
+        <p className="font-mono text-[9px] tracking-wide2 text-ash/60">
+          © 2026 {MODEL.name}
+        </p>
+        <p className="font-mono text-[9px] tracking-wide2 text-ash/60">
+          ALL IMAGERY PLACEHOLDER
+        </p>
+      </footer>
+    </section>
+  );
+}
